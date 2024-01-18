@@ -40,6 +40,8 @@ public class AdminServiceImpl implements AdminService{
     }
 
     public void deletePerson(Long id) {
-        peopleRepository.deleteById(id);
+        Person person = peopleRepository.findById(id)
+                .orElseThrow(() -> new PersonNotFoundException("Человека с таким id не существует"));
+        peopleRepository.delete(person);
     }
 }

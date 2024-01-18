@@ -12,6 +12,10 @@ spring:
         hbm2ddl:
           auto: update
 
+springdoc:
+  swagger-ui:
+    url: /openapi.yaml
+
 jwt_secret: secret
 subject: User details
 issuer: my-spring-boot-rest

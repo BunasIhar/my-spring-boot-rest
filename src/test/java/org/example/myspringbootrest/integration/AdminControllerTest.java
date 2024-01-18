@@ -37,7 +37,7 @@ class AdminControllerTest extends BaseIntegrationTest {
     @Test
     @DisplayName("Метод createPerson() вернет статус 200")
     void createPerson_WithGoodRequest_ReturnIsOk() throws IOException {
-        webTestClient.post().uri("/admin")
+        webTestClient.post().uri("/v1/api/admin")
                 .contentType(MediaType.APPLICATION_JSON)
                 .header("X-Test-Token", "test-token")
                 .bodyValue(jsonMapper("json/AdminControllerIT/good_request.json"))
@@ -48,7 +48,7 @@ class AdminControllerTest extends BaseIntegrationTest {
     @Test
     @DisplayName("Метод createPerson() вернет статус 400 и сообщение об ошибке")
     void createPerson_WithBadRequest_Return400AndErrorMessage() throws IOException {
-        webTestClient.post().uri("/admin")
+        webTestClient.post().uri("/v1/api/admin")
                 .contentType(MediaType.APPLICATION_JSON)
                 .header("X-Test-Token", "test-token")
                 .bodyValue(jsonMapper("json/AdminControllerIT/bad_request.json"))
@@ -62,7 +62,7 @@ class AdminControllerTest extends BaseIntegrationTest {
     @Test
     @DisplayName("Метод updatePerson() вернет статус 200")
     void updatePerson_WithGoodRequest_ReturnIsOk() throws IOException {
-        webTestClient.patch().uri("/admin/{id}", 1L)
+        webTestClient.put().uri("/v1/api/admin/{id}", 1L)
                 .contentType(MediaType.APPLICATION_JSON)
                 .header("X-Test-Token", "test-token")
                 .bodyValue(jsonMapper("json/AdminControllerIT/good_request.json"))
@@ -73,7 +73,7 @@ class AdminControllerTest extends BaseIntegrationTest {
     @Test
     @DisplayName("Метод updatePerson() вернет статус 404 и сообщение об ошибке")
     void updatePerson_WithBadRequest_Return404AndErrorMessage() throws IOException {
-        webTestClient.patch().uri("/admin/{id}", 9L)
+        webTestClient.put().uri("/v1/api/admin/{id}", 9L)
                 .contentType(MediaType.APPLICATION_JSON)
                 .header("X-Test-Token", "test-token")
                 .bodyValue(jsonMapper("json/AdminControllerIT/good_request.json"))
@@ -87,9 +87,21 @@ class AdminControllerTest extends BaseIntegrationTest {
     @Test
     @DisplayName("Метод deletePerson() вернет статус 200")
     void deletePerson_WithGoodId_ReturnIsOk() {
-        webTestClient.delete().uri("/admin/{id}", 1L)
+        webTestClient.delete().uri("/v1/api/admin/{id}", 1L)
                 .header("X-Test-Token", "test-token")
                 .exchange()
                 .expectStatus().isOk();
+    }
+
+    @Test
+    @DisplayName("Метод deletePerson() вернет статус 404 и сообщение об ошибке")
+    void deletePerson_WithBadId_ReturnIsNotFound() {
+        webTestClient.delete().uri("/v1/api/admin/{id}", 99)
+                .header("X-Test-Token", "test-token")
+                .exchange()
+                .expectStatus().isNotFound()
+                .expectBody()
+                .jsonPath("$.message").isEqualTo("Человека с таким id не существует")
+                .jsonPath("$.timestamp").isNotEmpty();
     }
 }

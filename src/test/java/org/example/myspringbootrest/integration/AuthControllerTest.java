@@ -36,7 +36,7 @@ class AuthControllerTest extends BaseIntegrationTest {
     @Test
     @DisplayName("Метод login() вернет статус 200 и JWT-token")
     void login_WithGoodRequest_ReturnIsOkAndJwtToken() throws IOException {
-        webTestClient.post().uri("auth/login")
+        webTestClient.post().uri("/v1/api/auth/login")
                 .contentType(MediaType.APPLICATION_JSON)
                 .bodyValue(jsonMapper("json/AuthControllerIT/good_request_login.json"))
                 .exchange()
@@ -48,7 +48,7 @@ class AuthControllerTest extends BaseIntegrationTest {
     @Test
     @DisplayName("Метод login() вернет статус 400 и сообщение об ошибке")
     void login_WithBadRequest_Return400AndErrorMessage() throws IOException {
-        webTestClient.post().uri("auth/login")
+        webTestClient.post().uri("/v1/api/auth/login")
                 .contentType(MediaType.APPLICATION_JSON)
                 .bodyValue(jsonMapper("json/AuthControllerIT/bad_request.json"))
                 .exchange()
@@ -61,7 +61,7 @@ class AuthControllerTest extends BaseIntegrationTest {
     @Test
     @DisplayName("Метод createNewUser() вернет статус 200 и JWT-token")
     void createNewUser_WithGoodRequest_ReturnIsOkAndJwtToken() throws IOException {
-        webTestClient.post().uri("auth/registration")
+        webTestClient.post().uri("/v1/api/auth/registration")
                 .contentType(MediaType.APPLICATION_JSON)
                 .bodyValue(jsonMapper("json/AuthControllerIT/good_request.json"))
                 .exchange()
@@ -73,7 +73,7 @@ class AuthControllerTest extends BaseIntegrationTest {
     @Test
     @DisplayName("Метод createNewUser() вернет статус 400 и сообщение об ошибке")
     void createNewUser_WithGoodRequest_Return400AndErrorMessage() throws IOException {
-        webTestClient.post().uri("auth/registration")
+        webTestClient.post().uri("/v1/api/auth/registration")
                 .contentType(MediaType.APPLICATION_JSON)
                 .bodyValue(jsonMapper("json/AuthControllerIT/bad_request_registration.json"))
                 .exchange()

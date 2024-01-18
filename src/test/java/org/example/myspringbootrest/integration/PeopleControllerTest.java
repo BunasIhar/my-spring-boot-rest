@@ -34,7 +34,7 @@ class PeopleControllerTest extends BaseIntegrationTest {
     @Test
     @DisplayName("Метод getPeople() вернет статус 200 и список людей")
     void getPeople_WithGoodRequest_ReturnIsOkAndPeopleList() {
-        webTestClient.get().uri("/people")
+        webTestClient.get().uri("/v1/api/people")
                 .header("X-Test-Token", "test-token")
                 .exchange()
                 .expectStatus().isOk()
@@ -45,7 +45,7 @@ class PeopleControllerTest extends BaseIntegrationTest {
     @Test
     @DisplayName("Метод getPerson() вернет статус 200 и информацию о человеке")
     void getPerson_WithGoodRequest_ReturnIsOkAndPersonInfo() {
-        webTestClient.get().uri("/people/1")
+        webTestClient.get().uri("/v1/api/people/1")
                 .header("X-Test-Token", "test-token")
                 .exchange()
                 .expectStatus().isOk()
@@ -56,7 +56,7 @@ class PeopleControllerTest extends BaseIntegrationTest {
     @Test
     @DisplayName("Метод getPerson() вернет статус 404 если человек не найден")
     void getPerson_WithBadRequest_Return404AndErrorMessage() {
-        webTestClient.get().uri("/people/9999")
+        webTestClient.get().uri("/v1/api/people/9999")
                 .header("X-Test-Token", "test-token")
                 .exchange()
                 .expectStatus().isEqualTo(HttpStatus.NOT_FOUND.value())
