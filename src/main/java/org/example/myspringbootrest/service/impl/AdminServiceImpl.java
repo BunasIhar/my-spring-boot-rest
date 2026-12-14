@@ -7,6 +7,10 @@ import org.example.myspringbootrest.model.Person;
 import org.example.myspringbootrest.repository.PeopleRepository;
 import org.example.myspringbootrest.service.AdminService;
 import org.example.myspringbootrest.util.exception.PersonNotFoundException;
+import org.springframework.cache.annotation.CacheEvict;
+import org.springframework.cache.annotation.CachePut;
+import org.springframework.cache.annotation.Cacheable;
+import org.springframework.cache.annotation.Caching;
 import org.springframework.security.core.context.SecurityContextHolder;
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Service;
@@ -21,6 +25,10 @@ public class AdminServiceImpl implements AdminService{
 
     private final PasswordEncoder passwordEncoder;
 
+    @Caching(cacheable = {
+            @Cacheable(value = "PeopleService::findOne", key = "#person.id"),
+            @Cacheable(value = "PeopleService::findByUsername", key = "#person.username")
+    })
     public void createPerson(Person person) {
         person.setPassword(passwordEncoder.encode(person.getPassword()));
         person.setCreatedAt(LocalDateTime.now());
@@ -29,6 +37,10 @@ public class AdminServiceImpl implements AdminService{
         peopleRepository.save(person);
     }
 
+    @Caching(put = {
+            @CachePut(value = "PeopleService::findOne", key = "#id"),
+            @CachePut(value = "PeopleService::findByUsername", key = "#updatePerson.username")
+    })
     public void updatePerson(Long id, AdminDTO updatePerson) {
         Person person = peopleRepository.findById(id)
                 .orElseThrow(() -> new PersonNotFoundException("Человека с таким id не существует"));
@@ -39,6 +51,7 @@ public class AdminServiceImpl implements AdminService{
         peopleRepository.save(person);
     }
 
+    @CacheEvict(value = "PeopleService::findOne", key = "#id")
     public void deletePerson(Long id) {
         Person person = peopleRepository.findById(id)
                 .orElseThrow(() -> new PersonNotFoundException("Человека с таким id не существует"));

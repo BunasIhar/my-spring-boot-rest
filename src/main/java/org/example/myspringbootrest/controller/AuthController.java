@@ -54,7 +54,8 @@ public class AuthController {
     }
 
     @PostMapping("/registration")
-    public ResponseEntity<Map<String, String>> createNewUser(@RequestBody @Valid AuthDTO authDTO, BindingResult bindingResult) {
+    public ResponseEntity<Map<String, String>> createNewUser(@RequestBody @Valid AuthDTO authDTO,
+                                                             BindingResult bindingResult) {
         Person person = modelMapper.map(authDTO, Person.class);
 
         personValidator.validate(person, bindingResult);

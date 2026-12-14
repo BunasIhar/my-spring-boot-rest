@@ -7,6 +7,7 @@ import org.example.myspringbootrest.model.Person;
 import org.example.myspringbootrest.repository.PeopleRepository;
 import org.example.myspringbootrest.service.PeopleService;
 import org.example.myspringbootrest.util.exception.PersonNotFoundException;
+import org.springframework.cache.annotation.Cacheable;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
@@ -21,11 +22,13 @@ public class PeopleServiceImpl implements PeopleService {
         return peopleRepository.findAll();
     }
 
+    @Cacheable(value = "PeopleService::findOne", key = "#id")
     public Person findOne(Long id) {
         return peopleRepository.findById((id))
                 .orElseThrow(() -> new PersonNotFoundException("Человека с таким id не существует"));
     }
 
+    @Cacheable(value = "PeopleService::findByUsername", key = "#username")
     public Optional<Person> findByUsername(String username) {
         return peopleRepository.findByUsername(username);
     }
